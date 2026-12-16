@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Invokery — Talk to your Mac</title>
+    <meta
+      name="description"
+      content="Meet Pip, an open-source 3D companion for macOS. Open apps, move windows and work by voice with MOSS-Live 1.1."
+    />
+    <link rel="canonical" href="https://invokery.com/" />
+    <meta name="theme-color" content="#fcfaf6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Invokery — Talk to your Mac" />
+    <meta
+      property="og:description"
+      content="A little 3D desktop companion that can see your screen and follow your voice. Open source for macOS."
+    />
+    <meta property="og:url" content="https://invokery.com/" />
+    <meta property="og:image" content="https://invokery.com/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="apple" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M17 1c.15 1.55-.56 2.9-1.35 3.81-.83.96-2.07 1.71-3.55 1.6-.15-1.4.52-2.81 1.36-3.71C14.31 1.8 15.67 1.1 17 1ZM21.6 17.58c-.5 1.23-.74 1.78-1.41 2.84-.93 1.49-2.17 3.32-3.82 3.33-1.46.02-1.84-.95-3.86-.94-2.02.01-2.43.96-3.9.94-1.63-.01-2.8-1.66-3.73-3.15C2.35 16.54 2.09 11.76 3.67 9.3 4.79 7.55 6.58 6.53 8.28 6.53c1.74 0 2.83.98 4.24.98 1.36 0 2.17-.98 4.22-.98 1.53 0 3.15.84 4.29 2.28-3.77 2.07-3.23 7.42.57 8.77Z"
+        />
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M7 5h12v12" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M6 4Q6 2.5 8 3.5L21 11Q22 12 21 13L8 20.5Q6 21.5 6 20Z"
+        />
+      </symbol>
+      <symbol id="target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+        <circle cx="12" cy="12" r="1.5" />
+      </symbol>
+      <symbol id="cursor" viewBox="0 0 24 24">
+        <path d="m4 3 6 18 3-7 7-3Z" />
+      </symbol>
+      <symbol id="tune" viewBox="0 0 24 24">
+        <path d="M3 7h4m5 0h9M3 17h10m5 0h3" />
+        <circle cx="9.5" cy="7" r="2.5" />
+        <circle cx="15.5" cy="17" r="2.5" />
+      </symbol>
+      <symbol id="spin" viewBox="0 0 24 24">
+        <path
+          d="M10 16c-5-.3-8-2-8-4.5C2 9 6.4 7 12 7s10 2 10 4.5c0 2.1-2.8 3.6-7 4.2m-2-3.2L10 16l3 3"
+        />
+      </symbol>
+      <symbol id="octo" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 1A11.3 11.3 0 0 0 8.41 23c.56.1.77-.24.77-.55v-2.11c-3.14.68-3.8-1.32-3.8-1.32-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.16 1.74 1.16 1 1.72 2.64 1.22 3.29.94.1-.73.39-1.23.71-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.66 0c2.16-1.46 3.11-1.16 3.11-1.16.61 1.56.23 2.71.11 3 .73.79 1.17 1.8 1.17 3.04 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.09c0 .31.21.66.78.55A11.3 11.3 0 0 0 12 1Z"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><img src="logo.svg" alt="" width="34" height="34" />Invokery</a
+        >
+        <nav id="menu">
+          <a href="#demo">How it works</a><a href="#companion">Companion</a
+          ><a href="#setup">Setup</a><a href="#faq">FAQ</a>
+        </nav>
+        <a href="https://github.com/ufcenterxyz/invokery" class="git"
+          ><svg><use href="#octo" /></svg>GitHub
+          <svg class="ext"><use href="#external" /></svg
+        ></a>
+        <button
+          id="toggle"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="bloom"></div>
+        <svg
+          id="ribbon"
+          viewBox="0 0 1000 580"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+        <div class="wrap lead">
+          <div class="intro">
+            <a
+              class="release"
+              href="https://github.com/ufcenterxyz/invokery/releases/tag/v0.3.6"
+              ><i></i>Open source for macOS <span>v0.3.6</span></a
+            >
+            <h1>Talk to<br />your <em>Mac.</em></h1>
+            <p>
+              Meet Pip, a 3D desktop companion. Open apps, move windows between
+              displays and get things done by voice.
+            </p>
+            <div class="actions">
+              <a
+                class="primary"
+                href="https://github.com/ufcenterxyz/invokery/releases/download/v0.3.6/Invokery-0.3.6-arm64.dmg"
+                ><svg><use href="#apple" /></svg>Download for Mac</a
+              >
+              <a class="play" href="#demo"
+                ><svg><use href="#play" /></svg>Try the demo</a
+              >
+            </div>
+            <small
+              >Apple silicon · macOS 13+ ·
+              <a href="#setup">Requires a MOSS key</a> for live use</small
+            >
+          </div>
+          <div class="stage">
+            <div class="planet"></div>
+            <canvas
+              role="button"
+              tabindex="0"
+              aria-label="Meet Pip. Click to change expression or drag to rotate."
+            ></canvas>
+            <div class="speech" aria-live="polite">
+              <i class="voice"><b></b><b></b><b></b><b></b><b></b></i
+              ><span id="hello">Hey, I’m Pip!</span>
+            </div>
+            <div class="palette">
+              <button id="rotate" aria-label="Rotate Pip">
+                <svg><use href="#spin" /></svg>
+              </button>
+              <div
+                class="swatches"
+                role="group"
+                aria-label="Pip’s accent color"
+              >
+                <button
+                  aria-label="Tangerine"
+                  aria-pressed="true"
+                  data-color="#fc5725"
+                ></button
+                ><button
+                  aria-label="Cobalt"
+                  aria-pressed="false"
+                  data-color="#3956eb"
+                ></button>
+                <button
+                  aria-label="Jade"
+                  aria-pressed="false"
+                  data-color="#009c82"
+                ></button>
+                <button
+                  aria-label="Berry"
+                  aria-pressed="false"
+                  data-color="#df4276"
+                ></button>
+                <button
+                  aria-label="Graphite"
+                  aria-pressed="false"
+                  data-color="#333236"
+                ></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="demo">
+        <div class="eyebrow">Interactive demo</div>
+        <div class="sectionhead">
+          <h2>What can Pip do?</h2>
+          <p>Try a voice command in either mode.</p>
+        </div>
+        <div class="demo">
+          <div class="choices" role="group" aria-label="Demo mode">
+            <button data-mode="agent" aria-pressed="true">
+              <svg><use href="#cursor" /></svg><strong>Agent</strong
+              ><span>“Bring Notes to the front.”</span>
+            </button>
+            <button data-mode="guide" aria-pressed="false">
+              <svg><use href="#target" /></svg><strong>Guide</strong
+              ><span>“Where’s the search field?”</span>
+            </button>
+            <p id="detail" aria-live="polite">
+              Pip opens apps, moves windows and uses your mouse and keyboard
+              without asking before each step.
+            </p>
+          </div>
+          <div class="desktop" data-scene="agent">
+            <div class="window">
+              <div class="titlebar">
+                <i></i><i></i><i></i><span id="windowName">Notes</span>
+              </div>
+              <div class="scene" id="agent">
+                <div class="notebook">
+                  <b>Notes</b><span>All notes</span><span>Ideas</span
+                  ><span>Archive</span>
+                </div>
+                <div class="note">
+                  <small>Today</small><b>Studio day</b
+                  ><span class="checked">Choose a color palette</span
+                  ><span>Sketch the layout</span
+                  ><span>Record a walkthrough</span>
+                </div>
+              </div>
+              <div class="scene" id="guide" hidden>
+                <div class="files">
+                  <b>My files</b><span>Recent</span><span>Shared</span
+                  ><span>Archive</span>
+                </div>
+                <div class="search">
+                  <div>
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="10" cy="10" r="6" />
+                      <path d="m15 15 5 5" /></svg
+                    >Search<span id="ping"></span>
+                  </div>
+                  <b>Recent</b><span class="item">Campaign notes</span
+                  ><span class="item">Storyboard</span
+                  ><span class="item">Color studies</span>
+                </div>
+              </div>
+            </div>
+            <div class="talk">
+              <img width="54" height="54" src="pip.png" alt="" />
+              <div>
+                <b id="actor">Pip · Agent</b
+                ><span id="answer" aria-live="polite">Notes is in front.</span>
+              </div>
+              <button id="run">Replay</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="companion">
+        <div class="wrap split">
+          <div class="gallery">
+            <div class="orbit"></div>
+            <img
+              loading="lazy"
+              id="shot"
+              src="companion.png"
+              width="456"
+              height="526"
+              alt="Invokery’s companion preferences on a Mac"
+            />
+          </div>
+          <div>
+            <div class="eyebrow">On your desktop</div>
+            <h2>One little<br />companion.</h2>
+            <p>
+              Click Pip to start a session. Click again to stop. Drag Pip
+              wherever you want, then hover and open Settings to make changes.
+            </p>
+            <div class="rows" role="group" aria-label="Preview app settings">
+              <button data-shot="companion" aria-pressed="true">
+                Make Pip yours <i>↗</i
+                ><span
+                  >Change the name, size and color, or bring your own 3D
+                  character as a GLB file up to 16 MB.</span
+                >
+              </button>
+              <button data-shot="session" aria-pressed="false">
+                Choose a session mode <i>↗</i
+                ><span
+                  >Choose Guide or Agent and the screens to share. Try Preview
+                  first, even without a key.</span
+                >
+              </button>
+              <button data-shot="app-list" aria-pressed="false">
+                See what’s running <i>↗</i
+                ><span
+                  >Expand the active app row to see what’s visible on each
+                  display and which apps are running in the background.</span
+                >
+              </button>
+              <button data-shot="permissions" aria-pressed="false">
+                Check Mac permissions <i>↗</i
+                ><span
+                  >See what macOS has allowed and go straight to what’s missing.
+                  Access is checked again when you return.</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="setup" class="wrap split block">
+        <div>
+          <div class="eyebrow">Get started</div>
+          <h2>Bring Pip home.</h2>
+          <p>
+            Invokery runs on Apple silicon Macs with macOS 13 or later. The
+            open-source preview uses your own MOSS account for live sessions.
+          </p>
+          <a
+            class="primary"
+            href="https://github.com/ufcenterxyz/invokery/releases/download/v0.3.6/Invokery-0.3.6-arm64.dmg"
+            ><svg><use href="#apple" /></svg>Download for Mac</a
+          >
+          <small
+            >v0.3.6 · Notarized by Apple ·
+            <a
+              href="https://github.com/ufcenterxyz/invokery/releases/tag/v0.3.6"
+              >Release notes &amp; checksum</a
+            ></small
+          >
+        </div>
+        <ol>
+          <li>
+            <h3>Drag Invokery to Applications</h3>
+            <p>
+              Open the DMG, drag the app into Applications and launch it. Look
+              for Pip on your desktop.
+            </p>
+          </li>
+          <li>
+            <h3>Allow the essentials</h3>
+            <p>
+              Open Permissions and allow Microphone and Screen Recording. Agent
+              also needs Accessibility. Click Test devices for a two-second
+              local check.
+            </p>
+          </li>
+          <li>
+            <h3>Connect to MOSS-Live 1.1</h3>
+            <p>
+              Save
+              <a href="https://platform.moss.cn/app/api-keys/"
+                >your MOSS API key ↗</a
+              >
+              in Settings → MOSS. Choose a mode and the displays to share in
+              Session. Click Pip to start talking.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="privacy">
+        <div class="wrap">
+          <div>
+            <div class="eyebrow">During a live session</div>
+            <h2>You decide when to stop.</h2>
+            <p>
+              During a session, MOSS receives microphone audio, selected display
+              video and the full running app list. It can query windows and
+              controls on every display. Quit sensitive apps before starting.
+              Click Pip or use the shortcut to stop.
+            </p>
+            <a
+              href="https://github.com/ufcenterxyz/invokery/blob/main/SECURITY.md"
+              >Read the privacy notes
+              <svg class="ext"><use href="#external" /></svg
+            ></a>
+          </div>
+          <div class="shortcut" aria-label="Command Shift period">
+            <kbd>⌘</kbd><kbd>⇧</kbd><kbd>.</kbd>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="wrap block split">
+        <div>
+          <div class="eyebrow">FAQ</div>
+          <h2>Good to know.</h2>
+          <p>
+            Found an issue?
+            <a href="https://github.com/ufcenterxyz/invokery/issues"
+              >Let us know on GitHub ↗</a
+            >
+          </p>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>Is Invokery free?</summary>
+            <p>
+              Yes. The app is open source under the MIT license. MOSS usage is
+              billed under your own plan. You can explore the companion and
+              offline preview without a key.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need Whisper or a second model?</summary>
+            <p>
+              No. One MOSS-Live 1.1 session handles voice, screen understanding,
+              spoken replies and action requests. You’ll need an internet
+              connection for live use.
+            </p>
+          </details>
+          <details>
+            <summary>Can Pip click or type without asking?</summary>
+            <p>
+              Yes. Agent has full desktop access within the permissions you
+              grant on your Mac. It can open apps, move windows, draw and type
+              without step-by-step approval. Guide explains and points while you
+              control the mouse and keyboard.
+            </p>
+          </details>
+          <details>
+            <summary>Can Pip see both my displays?</summary>
+            <p>
+              In Session → Share screen, select all displays to share one
+              combined view. The primary display is selected by default. You can
+              also share just the second display. Agent can still activate an
+              app on an unshared screen.
+            </p>
+          </details>
+          <details>
+            <summary>What can Pip tell about a background app?</summary>
+            <p>
+              Both modes can check running apps, window titles and positions across displays.
+              Pip uses the shared image to locate controls. Agent can bring an
+              app forward to see its contents on a shared display.
+            </p>
+          </details>
+          <details>
+            <summary>What stays on my Mac?</summary>
+            <p>
+              Saved API keys are encrypted on this Mac. Your companion file and
+              preferences stay local. Invokery does not save recordings or
+              transcripts to disk. MOSS processes audio, video, desktop
+              information and tool results during live sessions.
+            </p>
+          </details>
+          <details>
+            <summary>Why does a permission still show as off?</summary>
+            <p>
+              Check System Settings → Privacy &amp; Security. Enable Invokery
+              for the requested permission, return to the app and select Check
+              again. For Accessibility, use Already enabled? to locate the right
+              copy in Finder. If you run from source, grant permission to
+              Electron instead.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I test the microphone without starting a session?
+            </summary>
+            <p>
+              Yes. In Settings → Permissions, choose Test devices. A two-second
+              check looks for microphone and screen frames on your Mac. It saves
+              nothing and sends no media to MOSS. Use Test connection in the
+              MOSS tab to check your key separately.
+            </p>
+          </details>
+          <details>
+            <summary>Can I build it myself?</summary>
+            <p>
+              Yes. Follow the
+              <a href="https://github.com/ufcenterxyz/invokery#run-on-macos"
+                >source instructions</a
+              >
+              for a Mac with Git and Node.js 24. Contributions are welcome.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#top"
+          ><img src="logo.svg" width="30" height="30" alt="" />Invokery</a
+        >
+        <div class="footlinks">
+          <a href="https://github.com/ufcenterxyz/invokery">GitHub</a
+          ><a href="https://github.com/ufcenterxyz/invokery/releases"
+            >Releases</a
+          ><a href="https://github.com/ufcenterxyz/invokery/blob/main/LICENSE"
+            >MIT License</a
+          >
+        </div>
+        <small
+          >Built on
+          <a href="https://github.com/saadkamal/opensky">Opensky</a> by Saad
+          Kamal and contributors. 3D with
+          <a href="THREE-LICENSE.txt">Three.js</a>.</small
+        >
+      </div>
+    </footer>
+    <script src="companion.js" defer></script>
+    <script src="site.js" defer></script>
+  </body>
+</html>

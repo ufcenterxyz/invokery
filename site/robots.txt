@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://invokery.com/sitemap.xml

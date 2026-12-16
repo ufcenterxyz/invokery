@@ -1,0 +1,40 @@
+{
+  "name": "invokery",
+  "version": "0.3.6",
+  "description": "A voice-controlled desktop companion for macOS, powered by MOSS-Live.",
+  "license": "MIT",
+  "private": true,
+  "main": "app/main.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "smoke": "electron . --smoke",
+    "build": "node scripts/build.js",
+    "format": "prettier --write app scripts test site pet package.json",
+    "bundle": "node scripts/bundle.js",
+    "prestart": "npm run bundle",
+    "presmoke": "npm run bundle",
+    "prebuild": "npm run bundle"
+  },
+  "dependencies": {
+    "koffi": "3.5.0",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "@electron/fuses": "2.1.3",
+    "@electron/osx-sign": "2.7.2",
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "three": "0.187.0"
+  },
+  "homepage": "https://invokery.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ufcenterxyz/invokery.git"
+  }
+}
